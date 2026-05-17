@@ -9,7 +9,7 @@ export async function createEntry(slug: string, title: string, content: string) 
 
   const { error } = await supabase.from('dlog_entries').insert({
     organization_id: ctx.actor.organizationId,
-    user_id: ctx.actor.userId,
+    user_id: ctx.actor.id,
     title,
     content,
   })

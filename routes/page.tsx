@@ -12,7 +12,7 @@ export default async function DailyLogPage({ params }: { params: Promise<{ slug:
     .from('dlog_entries')
     .select('*')
     .eq('organization_id', ctx.actor.organizationId)
-    .eq('user_id', ctx.actor.userId)
+    .eq('user_id', ctx.actor.id)
     .order('entry_date', { ascending: false })
     .limit(30)
 

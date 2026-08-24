@@ -12,6 +12,7 @@
     "sdkVersion": "^1.0",
     "minPlatformVersion": "0.5.0"
   },
+  "dataAccess": "privileged",
   "permissions": [
     {
       "id": "writer",
@@ -40,7 +41,9 @@
     }
   ],
   "tablePrefix": "dlog",
-  "tables": ["dlog_entries"],
+  "tables": [
+    "dlog_entries"
+  ],
   "depends": [],
   "emits": [],
   "subscribes": []

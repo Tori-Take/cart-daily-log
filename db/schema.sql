@@ -11,26 +11,16 @@ create table if not exists dlog_entries (
 
 alter table dlog_entries enable row level security;
 
+-- ─── 表の鍵（2026-12-13 B-2：docs/plan-naibu-kagi.md）──────────────────
+-- 読み書きはサーバー（getAdminSupabase = service_role）だけ。
+-- ブラウザ（公開キー）からは、同じ会社の人でも直接は 読めない・書けない。
+alter table dlog_entries enable row level security;
 drop policy if exists dlog_entries_select on dlog_entries;
-create policy dlog_entries_select on dlog_entries
-  for select using (
-    organization_id in (select organization_id from profiles where id = auth.uid())
-  );
-
 drop policy if exists dlog_entries_insert on dlog_entries;
-create policy dlog_entries_insert on dlog_entries
-  for insert with check (
-    organization_id in (select organization_id from profiles where id = auth.uid())
-  );
-
 drop policy if exists dlog_entries_update on dlog_entries;
-create policy dlog_entries_update on dlog_entries
-  for update using (
-    user_id = auth.uid()
-  );
-
 drop policy if exists dlog_entries_delete on dlog_entries;
-create policy dlog_entries_delete on dlog_entries
-  for delete using (
-    user_id = auth.uid()
-  );
+drop policy if exists dlog_entries_server_only on dlog_entries;
+create policy dlog_entries_server_only on dlog_entries
+  for all to anon, authenticated using (false) with check (false);
+revoke all on dlog_entries from anon, authenticated;
+grant select, insert, update, delete on dlog_entries to service_role;
